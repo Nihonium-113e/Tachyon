@@ -1,11 +1,12 @@
 BLD=./bld
 SRC=./src
 KRNL=./src/kernel
+VER=alpha-v0.0.1
 
-always: tachyon
+always: tachyon-${VER}
 
-tachyon: ${BLD}/load.o ${BLD}/krnl.o ${BLD}/vga.o ${BLD}/io.o
-	ld -T link.ld -m elf_i386 ${BLD}/load.o ${BLD}/krnl.o ${BLD}/vga.o ${BLD}/io.o -o tachyon
+tachyon-${VER}: ${BLD}/load.o ${BLD}/krnl.o ${BLD}/vga.o ${BLD}/io.o
+	ld -T link.ld -m elf_i386 ${BLD}/load.o ${BLD}/krnl.o ${BLD}/vga.o ${BLD}/io.o -o tachyon-${VER}
 
 ${BLD}/krnl.o: ${KRNL}/krnl.c
 	gcc -m32 -ffreestanding -nostdlib -nostartfiles -c ${KRNL}/krnl.c -o ${BLD}/krnl.o
